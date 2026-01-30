@@ -1,0 +1,44 @@
+plugins {
+	id 'java'
+	id 'application'
+}
+
+group = 'com.example'
+version = '1.0.0'
+description = 'Sentiment Analysis with Apache Camel and DJL'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+application {
+	mainClass = 'com.example.sentimentanalysis.MainApp'
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	// Apache Camel
+	implementation 'org.apache.camel:camel-core:4.17.0'
+	implementation 'org.apache.camel:camel-main:4.17.0'
+	implementation 'org.apache.camel:camel-file:4.17.0'
+	implementation 'org.apache.camel:camel-djl:4.17.0'
+	
+	// DJL (Deep Java Library) for sentiment analysis
+	implementation platform('ai.djl:bom:0.36.0')
+	implementation 'ai.djl:api'
+	
+	// PyTorch engine for DistilBERT sentiment analysis
+	implementation 'ai.djl.pytorch:pytorch-engine'
+	implementation 'ai.djl.pytorch:pytorch-model-zoo'
+	
+	// Use CPU-only PyTorch runtime for Windows
+	runtimeOnly 'ai.djl.pytorch:pytorch-native-cpu:2.1.1:win-x86_64'
+	
+	// Logging
+	implementation 'org.slf4j:slf4j-simple:2.0.16'
+}
